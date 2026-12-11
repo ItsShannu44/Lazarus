@@ -358,7 +358,7 @@ async def repo_ci(request: Request, repo: str):
         raise HTTPException(502, str(e))
     import time as _t
     hit = _write_check.get(repo)
-    if not hit or _t.time() - hit[1] > 30:  # re-checked every 30s, so a token change shows up quickly
+    if not hit or _t.time() - hit[1] > 10:  # re-checked every 30s, so a token change shows up quickly
         hit = _write_check[repo] = (await gh.can_write(repo) if hasattr(gh, "can_write") else None, _t.time())
     return {**status, "can_write": hit[0]}
 
